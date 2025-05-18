@@ -1,0 +1,43 @@
+// Make sure the path and filename are correct; adjust as needed:
+
+import bcrypt from "bcrypt";
+import UserModel from "../../../DBconfig/models/user";
+import { connectMongoDB } from "../../../DBconfig/mongoDB";
+import NextAuth from "next-auth";
+import CredentialsProvider from "next-auth/providers/credentials";
+
+export const authOptions = {
+  providers: [
+    CredentialsProvider({
+      name: "Credentials",
+      credentials: {},
+      async authorize(credentials, req, res) {
+        await connectMongoDB();
+        // @ts-ignore
+        const user = await UserModel.findOne({
+          email: credentials.email,
+        });
+        if (user) {
+          const match = await bcrypt.compare(
+            credentials.password,
+            user.password
+          );
+          if (match) {
+            return user;
+          } else {
+            return null;
+          }
+        } else {
+          return null;
+        }
+      },
+    }),
+  ],
+  secret: process.env.NEXTAUTH_SECRET,
+  pages: {
+    signIn: "/signin",
+  },
+};
+
+const handler = NextAuth(authOptions);
+export { handler as GET, handler as POST };
