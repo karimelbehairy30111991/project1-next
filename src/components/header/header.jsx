@@ -7,7 +7,7 @@ import {
 import Link from "next/link";
 import Navlinks from "./navlinks";
 
-const Header = ({ isSignIn = false, isRegister = false }) => {
+const Header = ({ isSignIn = false, isRegister = false, isAdminPage = false }) => {
   return (
     <header id="headerElement" className="flex">
       <Link href={"/"} className="logo">
@@ -23,7 +23,7 @@ const Header = ({ isSignIn = false, isRegister = false }) => {
         <span style={{ fontWeight: "bold" }}>AWU</span>
         <p style={{ letterSpacing: "0.5px" }}>Shopping</p>
       </Link>
-      <Navlinks isSignIn={isSignIn} isRegister={isRegister} />
+      <Navlinks isSignIn isRegister isAdminPage />
     </header>
   );
 };

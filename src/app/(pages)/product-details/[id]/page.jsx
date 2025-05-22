@@ -5,11 +5,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCartPlus } from "@fortawesome/free-solid-svg-icons";
 import { notFound } from "next/navigation";
 import Image from "next/image.js";
+import AdminButton from './adminButton.jsx'
 
 async function getData(iddd) {
-  const res = await fetch(`http://localhost:4000/products/${iddd}`);
-  // The return value is *not* serialized
-  // You can return Date, Map, Set, etc.
+  const res = await fetch(`http://localhost:3000/api/getOneProduct?id=${iddd}`);
 
   if (!res.ok) {
     // This will activate the closest `error.js` Error Boundary
@@ -42,22 +41,29 @@ const Page = async ({ params }) => {
       }}
     >
       <Header />
-
-      <main style={{ textAlign: "center" }} className="flex">
-        <Image width={266}  height={270} quality={100}  alt="" src={`${objData.productImg}`} />
-        <div className="product-details">
-          <div style={{ justifyContent: "space-between" }} className="flex">
-            <h2>{objData.title}</h2>
-            <p className="price">${objData.price}</p>
+      <div>
+        <main style={{ textAlign: "center" }} className="flex">
+          <Image
+            width={266}
+            height={270}
+            quality={100}
+            alt=""
+            src={`${objData.productImg}`}
+          />
+          <div className="product-details">
+            <div style={{ justifyContent: "space-between" }} className="flex">
+              <h2>{objData.title}</h2>
+              <p className="price">${objData.price}</p>
+            </div>
+            <p className="description">{objData.description}</p>
+            <button className="flex add-to-cart">
+              <FontAwesomeIcon style={{ width: "1.1rem" }} icon={faCartPlus} />
+              Add To Cart
+            </button>
           </div>
-          <p className="description">{objData.description}</p>
-          <button className="flex add-to-cart">
-            <FontAwesomeIcon style={{ width: "1.1rem" }} icon={faCartPlus} />
-            Add To Cart
-          </button>
-        </div>
-      </main>
-
+        </main>
+        <AdminButton productId={params.id} imgPublicId={objData.imgPublicId}/>
+      </div>
       <Footer />
     </div>
   );

@@ -12,7 +12,8 @@ header.flex {
   }
 
   & .sign-in,
-  & .register {
+  & .register,
+  & .sign-out {
     border: 1px solid var(--bodyFont);
     padding: 0.44rem 1rem;
     border-radius: 55px;
@@ -21,6 +22,7 @@ header.flex {
   }
 
   & .sign-in:hover,
+  & .sign-out:hover,
   & .register:hover,
   & .sign-in:hover .fa-solid,
   & .register:hover .fa-solid {

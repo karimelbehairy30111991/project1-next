@@ -1,6 +1,0 @@
-json-server --watch --port 4000 ./fakeDB/db.json
-
-
-
-
- passowred mongodb =   GwMPrKogN9yMZKdN
